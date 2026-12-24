@@ -1,0 +1,1 @@
+Use the My Seeds > AI packet instructions button inside the app. Photograph both sides of the packet, paste the generated prompt into Copilot, then import the JSON.

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "seedPacket": {
+    "crop": "Bush beans",
+    "variety": "Banjo",
+    "supplier": "Mr Fothergill’s",
+    "quantity": "25 g",
+    "sowBy": "Aug 2028",
+    "notes": "Packet: sow 25 mm deep; 6–10 cm spacing; germinates in 7–10 days; full sun; no support; pick tender pods regularly.",
+    "source": "User supplied packet",
+    "growing": {
+      "method": "direct sow",
+      "spacingCm": "6–10",
+      "harvestMinDays": 56,
+      "harvestMaxDays": 70
+    }
+  }
+}
