@@ -1,0 +1,46 @@
+CLARENCE KITCHEN GARDEN - SEED PACKET AI IMPORT INSTRUCTIONS V3
+
+HOW TO USE
+1. Photograph BOTH the front and back of the packet clearly, including the icons, harvest timing, sowing chart and fine print.
+2. Attach both photos to your AI assistant.
+3. Copy and paste the prompt below.
+4. Save the AI's JSON response as a .json file, or copy the JSON into More > My Seeds > Import AI JSON.
+5. Review all information before approving it.
+
+COPY THIS PROMPT:
+
+Read BOTH attached photographs of my Australian seed packet and prepare ONE JSON seed-packet profile for Clarence Kitchen Garden, Grafton NSW.
+
+CRITICAL: Examine the ENTIRE FRONT AND BACK separately, including icons, banners, small print and diagrams. Do not overlook DAYS/WEEKS TO HARVEST or MATURITY printed on the FRONT. Harvest timing AND visible ripeness/harvest indicators are HIGH-PRIORITY fields. Look specifically for phrases such as "Harvest 8-10 weeks", "Ready in 60 days", "Days to maturity", "Weeks to harvest", or similar wording. If present anywhere, extract it exactly, note which side it came from, and convert weeks to days by multiplying by 7 (8-10 weeks = 56-70 days). Do not mistake germination time for harvest time.
+
+Extract from the packet, where visible:
+- Crop and exact variety name; supplier, packet code/SKU, packet weight or seed count, sow-by/packed-for date.
+- Days or weeks to FIRST harvest, including the exact printed wording and FRONT/BACK location.
+- Whether the maturity time is measured from direct sowing, transplanting or is unspecified. Do not assume.
+- Germination time, sowing depth, seed and row spacing, plant height, sunlight, watering, support, sowing months and harvesting instructions.
+- Look for ALL ripeness/harvest indicators on both sides: fruit or pod size, colour, firmness, tenderness, sheen, shape, flower-bud tightness, dry/brown foliage or silks, seed development, and how frequently to pick. Record the EXACT packet wording and which side it appears on.
+- Extract HOW to harvest (pick, snip, cut, pull), WHEN to harvest (first maturity and repeat picking), and any cautions such as not allowing pods to become tough or fruit to yellow. Do not invent signs for crops where the packet does not specify them.
+
+If a value is unclear or not visible, leave it unknown. Never invent a value. If internet research is available, use supplier or Australian horticultural sources to supplement missing information, but keep packet facts separate from researched facts and cite sources in notes. Do not silently overwrite packet instructions. Do not infer Grafton planting months from UK or northern hemisphere calendars.
+
+OUTPUT: Return ONLY one valid JSON object, no Markdown fences or prose. Use the following exact app-compatible schema (no extra keys):
+{
+  "schemaVersion": "1.0",
+  "seedPacket": {
+    "crop": "",
+    "variety": "",
+    "supplier": "",
+    "quantity": "",
+    "sowBy": "",
+    "notes": "",
+    "source": "Front and back of user-provided seed packet",
+    "growing": {
+      "method": "",
+      "spacingCm": "",
+      "harvestMinDays": null,
+      "harvestMaxDays": null
+    }
+  }
+}
+
+Required: crop and variety. Use empty strings for unknown text and null for unknown harvest days. harvestMinDays and harvestMaxDays must be numbers when known. If the packet gives 8-10 weeks, use 56 and 70. If it gives only a single number, use that number for both. In notes, include the exact harvest wording, any ripeness indicators and harvest method/frequency printed on the packet, which side each appears on, the maturity starting point (or "not specified"), germination, sowing depth, row spacing, sun, water, height, support, planting calendar and any independently researched facts with their sources. If front and back conflict, preserve both statements in notes and explain the conflict. Before finalising, recheck BOTH photos specifically for (1) harvest/maturity timing, (2) ripeness indicators, (3) how to harvest, and (4) picking frequency. If none are visible, explicitly say "Ripeness indicators: not stated on packet" in notes; do not silently omit them.
